@@ -26,6 +26,7 @@ pypdf>=4.0.0                # PDF 로딩
 # --- 웹 검색 도구(Search/Research Agent) ---
 ddgs>=6.0.0                 # DuckDuckGo 검색 (무료, 키 불필요)
 
+
 # --- 데이터 분석/시각화 ---
 pandas>=2.0
 numpy>=1.24

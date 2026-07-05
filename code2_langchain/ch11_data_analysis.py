@@ -17,7 +17,7 @@ products = pd.read_csv(DATA / "products.csv")
 orders["order_date"] = pd.to_datetime(orders["order_date"])
 orders["month"] = orders["order_date"].dt.strftime("%Y-%m")
 
-@tool
+@tool 
 def run_pandas(expr: str) -> str:
     """미리 로드된 주문 데이터로 pandas 식을 실행해 결과를 문자열로 반환한다.
     사용 가능한 객체:
@@ -42,8 +42,8 @@ def run_pandas(expr: str) -> str:
 
 
 # 카테고리별 매출 top3 (배송완료 기준)
-#expr = "orders[orders['status']=='배송완료'].groupby('category')['amount'].sum().sort_values(ascending=False).head(3)"
-#print(run_pandas.invoke({"expr": expr}))
+# expr = "orders[orders['status']=='배송완료'].groupby('category')['amount'].sum().sort_values(ascending=False).head(3)"
+# print(run_pandas.invoke({"expr": expr}))
 
 
 #=============================================================
