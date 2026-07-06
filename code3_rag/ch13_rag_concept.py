@@ -7,8 +7,8 @@ from common import DOCS            # DOCS = data/docs 폴더 경로
 from langchain_community.document_loaders import PyPDFLoader
 
 pdf_path = DOCS / "환불교환정책.pdf"
-# loader = PyPDFLoader(str(pdf_path))
-# docs = loader.load()           # 페이지 단위 Document 리스트
+loader = PyPDFLoader(str(pdf_path))
+docs = loader.load()           # 페이지 단위 Document 리스트
 
 # 파일이 없는 경우 처리
 def load_pdf(name: str):
@@ -47,9 +47,9 @@ chunks = splitter.split_documents(docs)   # docs는 05번에서 로드한 Docume
 
 # -----------------------------------------------
 # [한계] 지금은 단어가 똑같이 들어간 청크만 찾는다. "돈 돌려받기"로는 못 찾는다.
-# keyword = "환불"
+keyword = "환불"
 # keyword = "돈받기"
-keyword = "반품하면 결제 취소되나요"
+# keyword = "반품하면 결제 취소되나요"
 hits = [c for c in chunks if keyword in c.page_content]
 print(f"'{keyword}'을 포함한 청크: {len(hits)}개")
 for i, c in enumerate(hits, 1):

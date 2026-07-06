@@ -10,6 +10,7 @@ products  = pd.read_csv(DATA / "products.csv")    # 가격·카테고리
 inventory = pd.read_csv(DATA / "inventory.csv")   # 재고·창고
 orders    = pd.read_csv(DATA / "orders.csv")      # 주문·상태
 
+
 def get_price(product_name: str) -> str:
     """상품명(일부만 입력해도 됨)을 받아 판매가(원)를 반환한다. 가격/얼마 질문에 사용."""
     row = products[products["product_name"].str.contains(product_name, na=False)]

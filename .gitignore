@@ -3,7 +3,6 @@
 
 # 가상환경
 agentic/
-data/
 
 # Python 캐시
 __pycache__/
