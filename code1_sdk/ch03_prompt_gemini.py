@@ -8,31 +8,34 @@ import pandas as pd
 client = get_genai_client()
 # cs_inquiries.csv = 고객 문의 60건. category_hint 컬럼이 정답 라벨(정확도 측정용).
 df = pd.read_csv(DATA / "cs_inquiries.csv")
-print("문의 건수:", len(df))
-print(df[["content", "category_hint"]].head(3).to_string(index=False))
-print('='*50)
-#----------
+# print("문의 건수:", len(df))
+# print(df[["content", "category_hint"]].head(3).to_string(index=False))
+# print('='*50)
 
-ROLE = (
-    "너는 승승장구몰의 친절한 CS 상담원이다. "
-    "고객 문의에 존댓말로 공감하며 간결하게 답하라. "
-    "확실하지 않은 정보는 '확인 후 안내드리겠습니다'라고 답하라."
-)
+#====================================================
+# [ 역할부여 ]
 
-def reply(content: str) -> str:
-    resp = client.models.generate_content(
-        model=GEMINI_MODEL,
-        contents=f"고객 문의: {content}",
-        config=types.GenerateContentConfig(system_instruction=ROLE, temperature=0.3),
-    )
-    return resp.text
+# ROLE = (
+#     "너는 우리쇼핑몰의 친절한 CS 상담원이다. "
+#     "고객 문의에 존댓말로 공감하며 간결하게 답하라. "
+#     "확실하지 않은 정보는 '확인 후 안내드리겠습니다'라고 답하라."
+# )
 
-sample = df.iloc[0]["content"]
-print("문의:", sample)
-print("답변:", reply(sample))
-print('='*50)
+# def reply(content: str) -> str:
+#     resp = client.models.generate_content(
+#         model=GEMINI_MODEL,
+#         contents=f"고객 문의: {content}",
+#         config=types.GenerateContentConfig(system_instruction=ROLE, temperature=0.3),
+#     )
+#     return resp.text
 
-#-------
+# sample = df.iloc[0]["content"]
+# print("문의:", sample)
+# print("답변:", reply(sample))
+# print('='*50)
+
+#====================================================
+# [ few-shot ]
 
 CATEGORIES = ["배송", "환불", "교환", "결제", "상품문의", "칭찬", "불만"]
 
@@ -62,18 +65,20 @@ def classify(content: str) -> str:
 # 60건 전부 분류 → 정답 라벨(category_hint)과 비교
 # df["pred"] = df["content"].apply(classify)
 # 확인용으로 5개만 실행해본다.
-df["pred"] = df["content"].head().apply(classify)
+# df["pred"] = df["content"].head().apply(classify)
 
-correct = (df["pred"] == df["category_hint"]).sum()
-print(f"분류 정확도: {correct/len(df):.1%}  ({correct}/{len(df)})")
+# correct = (df["pred"] == df["category_hint"]).sum()
+# print(f"분류 정확도: {correct/len(df):.1%}  ({correct}/{len(df)})")
 
-# 틀린 사례 몇 개 출력
-wrong = df[df["pred"] != df["category_hint"]]
-if len(wrong):
-    print("틀린 사례(일부):")
-    print(wrong[["content", "category_hint", "pred"]].head().to_string(index=False))
+# # 틀린 사례 몇 개 출력
+# wrong = df[df["pred"] != df["category_hint"]]
+# if len(wrong):
+#     print("틀린 사례(일부):")
+#     print(wrong[["content", "category_hint", "pred"]].head().to_string(index=False))
 
 
+#=========================================
+# [ JSON 구조 출력 ]
 def triage(content: str) -> dict:
     resp = client.models.generate_content(
         model=GEMINI_MODEL,

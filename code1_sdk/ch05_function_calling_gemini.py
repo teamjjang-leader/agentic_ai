@@ -4,18 +4,24 @@ sys.path.append(str(pathlib.Path(__file__).resolve().parent))
 from common import get_genai_client, GEMINI_MODEL, DATA
 from google.genai import types
 import pandas as pd
+import requests
 
 client = get_genai_client()
-rates = pd.read_csv(DATA / "exchange_rates.csv")   # 환율 (currency, krw_per_unit)
 inv = pd.read_csv(DATA / "inventory.csv")          # 재고 (product_name, stock, warehouse)
 
 # [중요] 함수의 독스트링과 타입힌트가 모델에게 주는 '사용 설명서'다(모델은 본문을 못 본다).
 def get_exchange_rate(currency: str) -> str:
-    """통화 코드(USD, EUR, JPY 등)를 받아 1단위당 원화(KRW) 환율을 반환한다."""
-    row = rates[rates["currency"].str.upper() == currency.upper()]
-    if row.empty:
-        return f"{currency} 환율 정보가 없습니다."
-    krw = float(row.iloc[0]["krw_per_unit"])
+    """통화 코드(USD, EUR, JPY 등)를 받아 1단위당 원화(KRW) 실시간 환율을 반환한다."""
+    try:
+        resp = requests.get(
+            "https://api.frankfurter.dev/v1/latest",
+            params={"base": currency.upper(), "symbols": "KRW"},
+            timeout=5,
+        )
+        resp.raise_for_status()
+        krw = resp.json()["rates"]["KRW"]
+    except (requests.RequestException, KeyError):
+        return f"{currency} 환율 정보를 가져오지 못했습니다."
     return f"1 {currency.upper()} = {krw:,.2f} KRW"
 
 def get_stock(product_name: str) -> str:
@@ -29,15 +35,14 @@ def get_stock(product_name: str) -> str:
 #4. 함수가 잘 도는지 먼저 확인 (모델 없이)
 #도구를 LLM에 붙이기 전에, 함수 자체가 제대로 도는지 직접 호출해 봅니다. (이건 디버깅의 기본입니다.)
 
-#print(get_stock("이어버드"))          # 승승 무선 블루투스 이어버드 SE 재고 225개 (...)
-#print(get_exchange_rate("USD"))      # 1 USD = 1,385.50 KRW
+print(get_stock("이어버드"))          # 승승 무선 블루투스 이어버드 SE 재고 225개 (...)
+print(get_exchange_rate("USD"))      # 1 USD = 1,385.50 KRW
 #----------------------------------------------------------
 
 from common import get_genai_client, GEMINI_MODEL
 from google.genai import types
 
 client = get_genai_client()
-# (get_stock, get_exchange_rate 는 04번에서 만든 함수)
 
 question = "이어버드 재고 있어? 그리고 가격을 달러로 환산하려면 환율이 얼마야?"
 

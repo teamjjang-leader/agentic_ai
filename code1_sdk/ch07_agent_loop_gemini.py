@@ -34,7 +34,7 @@ def run_agent(question: str, max_steps: int = 6):
         # 자동 실행을 꺼서 '결정 → 우리가 실행 → 결과 전달'을 직접 돌린다
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
         system_instruction=(
-            "너는 승승장구몰 재고 관리 에이전트다. 도구로 재고와 재주문 기준을 확인하고, "
+            "너는 우리쇼핑몰 재고 관리 에이전트다. 도구로 재고와 재주문 기준을 확인하고, "
             "재고가 재주문 기준 이하이면 재주문을 권유하라. 한국어로 답하라."
         ),
         temperature=0,
