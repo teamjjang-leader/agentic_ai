@@ -3,6 +3,7 @@
 
 # 가상환경
 agentic/
+data/.DS_Store
 
 # Python 캐시
 __pycache__/
