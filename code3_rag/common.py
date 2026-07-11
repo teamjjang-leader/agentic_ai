@@ -28,7 +28,7 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
 GEMINI_EMBED_MODEL = os.getenv("GEMINI_EMBED_MODEL", "models/gemini-embedding-001")
 
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
-OPENAI_EMBED_MODEL = os.getenv("OPENAI_EMBED_MODEL", "models/gemini-embedding-001")
+OPENAI_EMBED_MODEL = os.getenv("OPENAI_EMBED_MODEL", "models/text-embedding-3-small")
 
 
 def require_key(name: str) -> str:

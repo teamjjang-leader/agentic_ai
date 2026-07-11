@@ -15,6 +15,8 @@ inv = pd.read_csv(DATA / "inventory.csv")
 # Tool 함수
 # --------------------------------------------------
 def get_stock(product_name: str):
+    """상품명(일부만 입력해도 됨)을 받아 현재 재고 수량을 반환한다."""
+
     row = inv[inv["product_name"].str.contains(product_name, na=False)]
 
     if row.empty:
@@ -30,6 +32,7 @@ def get_stock(product_name: str):
 
 
 def get_reorder_level(product_name: str):
+    """상품명을 받아 재주문 기준 수량(reorder_level)을 반환한다. 재고가 이 값 이하이면 재주문이 필요하다."""
     row = inv[inv["product_name"].str.contains(product_name, na=False)]
 
     if row.empty:
@@ -89,12 +92,12 @@ OPENAI_TOOLS = [
 # Agent Loop
 # --------------------------------------------------
 def run_agent(question: str, max_steps=6):
-
+    """질문을 받아 도구를 반복 호출하며 목표를 끝낼 때까지 도는 ReAct 루프."""
     messages = [
         {
             "role": "system",
             "content":
-                "너는 승승장구몰 재고 관리 에이전트다. "
+                "너는 우리쇼핑몰 재고 관리 에이전트다. "
                 "도구로 재고와 재주문 기준을 확인하고 "
                 "재고가 재주문 기준 이하이면 재주문을 권유하라. "
                 "한국어로 답하라."

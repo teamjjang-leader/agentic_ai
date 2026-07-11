@@ -88,6 +88,7 @@ def get_embeddings(provider: str = "gemini"):
 if __name__ == "__main__":
     print("ROOT :", ROOT)
     print("DATA :", DATA, "(존재:", DATA.exists(), ")")
+    print("OPENAI_MODEL :", OPENAI_MODEL)
     print("GEMINI_MODEL :", GEMINI_MODEL)
     print("키 로드 상태 — GOOGLE_API_KEY:", bool(os.getenv("GOOGLE_API_KEY")),
           "/ OPENAI_API_KEY:", bool(os.getenv("OPENAI_API_KEY")))
