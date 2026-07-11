@@ -5,7 +5,8 @@ from langchain_core.tools import tool
 from langchain.agents import create_agent
 from common import get_chat, DATA
 
-llm = get_chat(provider="openai")
+#llm = get_chat(provider="openai")
+llm = get_chat(provider="gemini")
 
 # 데이터는 모듈 로드 시 1회만 읽는다 (도구 호출마다 read_csv 하면 느려진다)
 orders = pd.read_csv(DATA / "orders.csv")
@@ -17,10 +18,18 @@ orders["month"] = orders["order_date"].dt.strftime("%Y-%m")
 def get_order_status(customer_id: str) -> str:
     """고객 ID의 가장 최근 주문 1건의 상태를 조회한다."""
     df = orders[orders["customer_id"] == customer_id]
+
     if df.empty:
         # 예외를 던지지 않고, 모델이 읽고 폴백할 수 있는 명확한 문자열을 반환
         return f"[조회실패] {customer_id} 고객의 주문 내역이 없습니다. 고객ID를 다시 확인해 주세요."
-    ...
+    # 정상 경로: 가장 최근 주문 1건을 반환한다 (return 누락 시 None이 반환되어 '없음'으로 오인된다)
+    latest = df.sort_values("order_date").iloc[-1]
+    return (
+        f"{customer_id} 고객의 가장 최근 주문: "
+        f"주문번호 {latest['order_id']}, {latest['product_name']}, "
+        f"주문일 {latest['order_date'].date()}, 상태: {latest['status']}"
+    )
+
 
 @tool
 def get_stock(product_id: str) -> str:
@@ -29,11 +38,11 @@ def get_stock(product_id: str) -> str:
         df = inventory[inventory["product_id"] == product_id]
         if df.empty:
             return f"[조회실패] {product_id} 의 재고 정보가 없습니다."
-        ...
+        
     except Exception as e:
         # 도구 내부 예외도 밖으로 던지지 않고 문자열로 → 루프가 죽지 않는다
         return f"[도구오류] 재고 조회 중 문제가 발생했습니다: {e}"
-    
+
 # 에이전트에게 쥐여 줄 도구 목록. LLM은 각 docstring을 보고 무엇을 쓸지 라우팅한다.
 SYSTEM = (
     "너는 우리쇼핑몰의 운영 비서다. 도구를 사용해 답하라.\n"
