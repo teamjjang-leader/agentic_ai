@@ -23,13 +23,13 @@ def list_tasks(status: str = "전체") -> str:
 from langchain.agents import create_agent
 from common import get_chat
 
-llm = get_chat(provider="gemini")
-#llm = get_chat(provider="openai")
+#llm = get_chat(provider="gemini")
+llm = get_chat(provider="openai")
 
 planning_agent = create_agent(
     llm,                          # 사용할 모델
     tools=[list_tasks],           # 도구 목록
-    system_prompt="너는 승승장구몰의 프로젝트 매니저다. list_tasks 도구로 진행상황을 확인하고 한국어로 답하라.",
+    system_prompt="너는 우리쇼핑몰의 프로젝트 매니저다. list_tasks 도구로 진행상황을 확인하고 한국어로 답하라.",
 )
 
 q = "신상품 출시 프로젝트 진행상황을 정리하고, 지금 가장 먼저 시작해야 할 대기 작업을 하나 추천해줘."

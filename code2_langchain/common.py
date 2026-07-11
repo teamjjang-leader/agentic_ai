@@ -4,7 +4,7 @@ common.py — 모든 실습 공통 파일
 
 목적:
   - .env 의 API 키를 한 곳에서 로드한다.
-  - Gemini(주력) / OpenAI(보조) 모델 객체를 일관되게 생성한다.
+  - OpenAI(주력) / Gemini(보조) 모델 객체를 일관되게 생성한다.
   - 실습 데이터(data/) 경로를 쉽게 찾는다.
 
 각 강의 실습 코드 맨 위에서 다음처럼 불러 씁니다.
@@ -56,7 +56,7 @@ def get_openai_client():
 
 
 # ---------- LangChain Chat 모델 (현업용) ----------
-def get_chat(provider: str = "gemini", temperature: float = 0.0):
+def get_chat(provider: str = "openai", temperature: float = 0.0):
     """LangChain ChatModel 반환. provider: 'gemini'(기본) | 'openai'."""
     if provider == "gemini":
         require_key("GOOGLE_API_KEY")
@@ -69,7 +69,7 @@ def get_chat(provider: str = "gemini", temperature: float = 0.0):
     raise ValueError(f"알 수 없는 provider: {provider}")
 
 
-def get_embeddings(provider: str = "gemini"):
+def get_embeddings(provider: str = "openai"):
     """LangChain Embeddings 반환."""
     if provider == "gemini":
         require_key("GOOGLE_API_KEY")

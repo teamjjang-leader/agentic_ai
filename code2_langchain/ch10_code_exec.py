@@ -6,8 +6,8 @@ from langchain_core.tools import tool          # @tool: 함수를 도구로 등�
 from langchain.agents import create_agent       # create_agent: ReAct 에이전트 생성
 from common import get_chat, DATA
 
-#llm = get_chat(provider="gemini")
-llm = get_chat(provider="openai")
+llm = get_chat(provider="gemini")
+#llm = get_chat(provider="openai")
 # 일자별 매출 데이터 로드 (컬럼: date, sales)
 df = pd.read_csv(DATA / "sales_daily.csv")
 
@@ -18,7 +18,7 @@ def run_pandas(expr: str) -> str:
     예: "df['sales'].sum()", "df['sales'].mean()",
         "df.loc[df['sales'].idxmax(), 'date']".
     식 안에서는 df, pd 만 사용할 수 있다."""
-    # 빌트인 차단 + df/pd 화이트리스트 (03번)
+    # 빌트인 차단 + df/pd 화이트리스트
     try:
         result = eval(expr, {"__builtins__": {}}, {"df": df, "pd": pd})
     except Exception as e:
@@ -26,15 +26,15 @@ def run_pandas(expr: str) -> str:
     return str(result)
 
 # @tool로 감싼 함수는 .invoke()로 직접 호출 가능
-# print(run_pandas.invoke({"expr": "df['sales'].sum()"}))    # → 324286050
-# #print(run_pandas.invoke({"expr": "len(df)"}))              # → 실행 오류 (len은 빌트인이라 차단!)
-# print(run_pandas.invoke({"expr": "df.shape[0]"}))          # → 600 (행 개수, 정상)
+print(run_pandas.invoke({"expr": "df['sales'].sum()"}))    # → 276129500
+#print(run_pandas.invoke({"expr": "len(df)"}))              # → 실행 오류 (len은 빌트인이라 차단!)
+print(run_pandas.invoke({"expr": "df.shape[0]"}))          # → 785 (행 개수, 정상)
 
 
 agent = create_agent(
     llm,
     tools=[run_pandas],
-    system_prompt="너는 승승장구몰의 데이터 분석가다. 계산은 반드시 run_pandas 도구로 하고, "
+    system_prompt="너는 우리쇼핑몰의 데이터 분석가다. 계산은 반드시 run_pandas 도구로 하고, "
                   "결과 숫자는 천단위 콤마를 붙여 한국어로 설명하라.",
 )
 

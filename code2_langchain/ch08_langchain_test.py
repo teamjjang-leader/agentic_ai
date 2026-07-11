@@ -16,4 +16,6 @@ result = planner.invoke("가을 패딩 출시를 4~7단계로 분해하라")
 
 print(type(result))      # <class 'Plan'>  ← dict가 아니라 Plan 객체!
 print(result.goal)       # "가을 패딩 출시"
-print(result.steps)      # ["시장조사", "콘셉트확정", ...]
+# print(result.steps)      # ["시장조사", "콘셉트확정", ...]
+for i, step in enumerate(result.steps, start=1):
+    print(f"  {i}. {step}")

@@ -6,8 +6,8 @@ from langchain_core.tools import tool          # @tool: 함수를 도구로 등�
 from langchain.agents import create_agent       # create_agent: ReAct 에이전트 생성
 from common import get_chat, DATA
 
-#llm = get_chat(provider="gemini")
-llm = get_chat(provider="openai")
+llm = get_chat(provider="gemini")
+#llm = get_chat(provider="openai")
 # 일자별 매출 데이터 로드 (컬럼: date, sales)
 df = pd.read_csv(DATA / "sales_daily.csv")
 
@@ -25,35 +25,18 @@ def run_pandas(expr: str) -> str:
         return f"실행 오류: {e}"     # 잘못된 식이어도 에이전트가 죽지 않게
     return str(result)
 
-# @tool로 감싼 함수는 .invoke()로 직접 호출 가능
-# print(run_pandas.invoke({"expr": "df['sales'].sum()"}))    # → 324286050
-# #print(run_pandas.invoke({"expr": "len(df)"}))              # → 실행 오류 (len은 빌트인이라 차단!)
-# print(run_pandas.invoke({"expr": "df.shape[0]"}))          # → 600 (행 개수, 정상)
-
 
 agent = create_agent(
     llm,
     tools=[run_pandas],
-    system_prompt="너는 승승장구몰의 데이터 분석가다. 계산은 반드시 run_pandas 도구로 하고, "
+    system_prompt="너는 우리쇼핑몰의 데이터 분석가다. 계산은 반드시 run_pandas 도구로 하고, "
                   "결과 숫자는 천단위 콤마를 붙여 한국어로 설명하라.",
 )
-
-questions = [
-    "전체 기간 총 매출은 얼마야?",
-    "일평균 매출은?",
-    "매출이 가장 높았던 날짜와 그날의 매출을 알려줘.",
-]
-
-# for q in questions:
-#     print("Q:", q)
-#     result = agent.invoke({"messages": [{"role": "user", "content": q}]})
-#     print("A:", result["messages"][-1].content)
-#     print()
 
 
 #==================================================
 SYSTEM = (
-    "너는 승승장구몰의 데이터 분석가다. 일별 매출 DataFrame df(컬럼: date, sales)에 대해 "
+    "너는 우리쇼핑몰의 데이터 분석가다. 일별 매출 DataFrame df(컬럼: date, sales)에 대해 "
     "질문에 답할 pandas 식 '한 줄'만 출력하라. 식 안에서는 df, pd 만 쓸 수 있다. "
     "코드블록·설명 없이 식만 출력하라."
 )
@@ -70,7 +53,7 @@ def make_expr(question: str, error_feedback: str = "") -> str:
         )
     return llm.invoke(prompt).content.strip()
 
-def answer_with_retry(question: str, max_retries: int = 3):
+def answer_with_retry(question: str, max_retries: int = 5):
     """식 생성 → 실행 → 실패 시 오류를 피드백해 다시 식을 만드는 자가교정 루프."""
     feedback = ""
     for step in range(1, max_retries + 1):

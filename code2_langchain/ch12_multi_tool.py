@@ -64,9 +64,9 @@ TOOLS = [get_order_status, get_stock, run_pandas]
 agent = create_agent(llm, tools=TOOLS, system_prompt=SYSTEM)
 
 
-# q = "C0001 고객의 최근 주문 상태를 알려줘."
-# result = agent.invoke({"messages": [{"role": "user", "content": q}]})
-# print(result["messages"][-1].content)
+q = "C0001 고객의 최근 주문 상태를 알려줘."
+result = agent.invoke({"messages": [{"role": "user", "content": q}]})
+print(result["messages"][-1].content)
 
 q = (
     "C0001 고객의 최근 주문 상태와, 그 상품의 재고, "
