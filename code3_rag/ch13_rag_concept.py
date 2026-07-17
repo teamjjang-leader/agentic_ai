@@ -9,6 +9,7 @@ from langchain_community.document_loaders import PyPDFLoader
 pdf_path = DOCS / "환불교환정책.pdf"
 loader = PyPDFLoader(str(pdf_path))
 docs = loader.load()           # 페이지 단위 Document 리스트
+# print("로드한 페이지 수:", len(docs))
 
 # 파일이 없는 경우 처리
 def load_pdf(name: str):
@@ -50,8 +51,9 @@ chunks = splitter.split_documents(docs)   # docs는 05번에서 로드한 Docume
 keyword = "환불"
 # keyword = "돈받기"
 # keyword = "반품하면 결제 취소되나요"
-hits = [c for c in chunks if keyword in c.page_content]
-print(f"'{keyword}'을 포함한 청크: {len(hits)}개")
-for i, c in enumerate(hits, 1):
-    print(f"\n[{i}] (page {c.metadata.get('page')})")
-    print(c.page_content[:120], "...")
+
+# hits = [c for c in chunks if keyword in c.page_content]
+# print(f"'{keyword}'을 포함한 청크: {len(hits)}개")
+# for i, c in enumerate(hits, 1):
+#     print(f"\n[{i}] (page {c.metadata.get('page')})")
+#     print(c.page_content[:120], "...")

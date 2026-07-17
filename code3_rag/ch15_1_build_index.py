@@ -14,7 +14,7 @@ def load_and_chunk(filenames):
             raise SystemExit(f"[파일 없음] {path}")
         docs.extend(PyPDFLoader(str(path)).load())   # 여러 PDF를 한 리스트로 합침
     splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
-    chunks = splitter.split_documents(docs)          # 13강과 동일한 청킹
+    chunks = splitter.split_documents(docs)          # 동일한 청킹
     print(f"문서 페이지: {len(docs)} / 청크: {len(chunks)}")
     return chunks
 

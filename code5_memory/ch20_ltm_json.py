@@ -1,8 +1,8 @@
 import json, shutil
 from common import DATA
 
-SRC = DATA / "user_profiles.json"        # 원본(읽기 전용)
-STORE = DATA / "user_profiles_rw.json"   # 실제 읽고/쓰는 복사본(영속 저장소)
+SRC = DATA / "ltm_json/user_profiles.json"        # 원본(읽기 전용)
+STORE = DATA / "ltm_json/user_profiles_rw.json"   # 실제 읽고/쓰는 복사본(영속 저장소)
 
 def _load() -> dict:
     """저장소(JSON)를 읽어 dict로 반환. 없으면 원본을 복사해 초기화."""
@@ -58,7 +58,7 @@ def build_agent():
         llm,
         tools=[get_profile, update_profile],   # 장기 기억 (파일)
         system_prompt=(
-            "너는 승승장구몰 상담원이다. 한국어 존댓말로 답하라. "
+            "너는 우리쇼핑몰 상담원이다. 한국어 존댓말로 답하라. "
             "고객이 자신의 선호/특이사항(알레르기 등)을 말하면 update_profile로 저장하라. "
             "추천이나 응대 전에는 get_profile로 고객 정보를 먼저 확인하라."
         ),
@@ -73,14 +73,14 @@ def say(agent, text, thread_id):
 
 
 agent = build_agent()
-print(say(agent, "저 C0001 임도현인데요, 선크림 알레르기 있어요. 기억해 주세요.", "sess-1"))
+print(say(agent, "저 C0002 유관순인데요, 선크림 알레르기 있어요. 기억해 주세요.", "sess-1"))
 
 # 새 에이전트 = 단기 기억 완전히 비워짐 (재시작 시뮬레이션)
 agent2 = build_agent()
-print(say(agent2, "C0001 고객에게 화장품 추천할 때 주의할 점 있어?", "sess-2"))
+print(say(agent2, "C0002 고객에게 화장품 추천할 때 주의할 점 있어?", "sess-2"))
 
 
 #-------------------------------------
 # 저장소 검증
-import json
-print(json.dumps(_load()["C0001"], ensure_ascii=False, indent=2))
+# import json
+# print(json.dumps(_load()["C0002"], ensure_ascii=False, indent=2))

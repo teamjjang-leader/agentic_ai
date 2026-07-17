@@ -10,7 +10,7 @@ def build_agent():
     agent = create_agent(
         llm,
         tools=[],  # 이번 강은 '기억'에 집중 — 도구 없음
-        system_prompt="너는 승승장구몰의 친절한 CS 상담원이다. 한국어 존댓말로 답하라.",
+        system_prompt="너는 우리쇼핑몰의 친절한 CS 상담원이다. 한국어 존댓말로 답하라.",
         checkpointer=InMemorySaver(),   # ← 이 한 줄로 기억 활성화!
         # checkpointer 부분을 주석달아서 확인하면 저장여부를 확인 할 수 있다.
     )
@@ -23,13 +23,13 @@ def chat(agent, text: str, config: dict):
     return result, result["messages"]
 
 agent = build_agent()
-cfg = {"configurable": {"thread_id": "user-A"}}
+cfg_홍길동 = {"configurable": {"thread_id": "user-A"}}
 
 # 1턴: 이름 알려주기
-result1 = chat(agent, "내 이름은 민준이야.", cfg)
+result1 = chat(agent, "내 이름은 홍길동이야.", cfg_홍길동)
 
 # 2턴: 같은 thread_id로 물어보기 → 기억함!
-result2, _ = chat(agent, "내 이름 뭐랬지?", cfg)
+result2, _ = chat(agent, "내 이름 뭐랬지?", cfg_홍길동)
 print(result2["messages"][-1].text)
 # print('-'*50)
 # print(result2["messages"][-1].content)
@@ -40,13 +40,13 @@ print(result2["messages"][-1].text)
 
 #-----------------------------------------
 # 다른 세션이 있다면
-cfg_b = {"configurable": {"thread_id": "user-B"}}
+cfg_세종 = {"configurable": {"thread_id": "user-B"}}
 # 1턴: 이름 알려주기
-resultb_1 = chat(agent, "내 이름은 홍길동이야.", cfg_b)
+resultb_1 = chat(agent, "내 이름은 세종이야.", cfg_세종)
 
-resultb_2, _ = chat(agent, "내 이름 뭐랬지?", cfg_b)
+resultb_2, _ = chat(agent, "내 이름 뭐랬지?", cfg_세종)
 print(resultb_2["messages"][-1].text)
 
 
-result3, _ = chat(agent, "내 이름 기억해?", cfg)
+result3, _ = chat(agent, "내 이름 기억해?", cfg_홍길동)
 print(result3["messages"][-1].text)

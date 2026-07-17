@@ -20,13 +20,12 @@ retriever = build_retriever()
 docs = retriever.invoke("환불 며칠 걸려?")   # 질문 → 관련 청크 4개
 
 
-
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
 
 PROMPT = ChatPromptTemplate.from_template(
-    "너는 승승장구몰 CS 상담원이다.\n"
+    "너는  우리쇼핑몰 CS 상담원이다.\n"
     "아래 [문서] 내용만 근거로 한국어로 정확히 답하라.\n"
     "문서에 없는 내용은 추측하지 말고 '제공된 문서에서 찾을 수 없습니다'라고 답하라.\n\n"
     "[문서]\n{context}\n\n[질문] {question}\n\n[답변]"

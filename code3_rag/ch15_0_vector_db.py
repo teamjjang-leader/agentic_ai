@@ -38,11 +38,11 @@ vs = FAISS.from_documents(chunks, emb)
 query = "로봇청소기 물걸레 되나요?"
 results = vs.similarity_search(query, k=3)   # 가장 가까운 청크 3개
 
-# print(f"[검색] {query}")
-# for i, d in enumerate(results, 1):
-#     src = d.metadata.get("source", "?").split("/")[-1]
-#     print(f"\n[{i}] (출처: {src} p.{d.metadata.get('page')})")
-#     print(d.page_content[:150], "...")
+print(f"[검색] {query}")
+for i, d in enumerate(results, 1):
+    src = d.metadata.get("source", "?").split("/")[-1]
+    print(f"\n[{i}] (출처: {src} p.{d.metadata.get('page')})")
+    print(d.page_content[:150], "...")
 
     # metadata로 출처 추적
     # src = d.metadata.get("source")   # 어느 파일

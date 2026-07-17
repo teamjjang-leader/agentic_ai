@@ -42,6 +42,17 @@ agent = create_agent(
     system_prompt="너는 승승장구몰의 친절한 상담원이다. 회사 규정은 반드시 도구로 검색해 답하라.",
 )
 
+
+# 통합 인덱스 확인
+# answer1 = agent.invoke({"messages": [{"role": "user", "content": "반품 배송비 누가 내요?"}]})
+# print(answer1['messages'][-1].content)
+# print('-'*50)
+# answer2 = agent.invoke({"messages": [{"role": "user", "content": "연차는 몇 일 받을 수 있나요?"}]})
+# print(answer2['messages'][-1].content)
+# answer3 = agent.invoke({"messages": [{"role": "user", "content": "VIP 기본적인 혜택은?"}]})
+# print(answer3['messages'][-1].content)
+
+#-------------------------------------
 # 검색 여부 확인 함수
 def ask(q):
     out = agent.invoke({"messages": [{"role": "user", "content": q}]})
@@ -61,6 +72,7 @@ def ask(q):
 # print("검색 도구 사용?", used)
 
 # 과정 들여다보기 (stream)
-out = agent.invoke({"messages": [{"role": "user", "content": "반품 배송비 누가 내요?"}]})
-for m in out["messages"]:
-    m.pretty_print()
+# out = agent.invoke({"messages": [{"role": "user", "content": "반품 배송비 누가 내요?"}]})
+# for m in out["messages"]:
+#     m.pretty_print()
+

@@ -3,6 +3,7 @@ sys.path.append(str(pathlib.Path(__file__).resolve().parent))
 from common import get_chat, get_embeddings, DOCS, DATA
 import pandas as pd
 
+
 # 데이터 1회 로드(요청마다 재로딩 금지)
 orders = pd.read_csv(DATA / "orders.csv")
 products = pd.read_csv(DATA / "products.csv")
@@ -11,6 +12,7 @@ from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_core.tools.retriever import create_retriever_tool
+
 
 # 이 함수를 실행하면 create_retriever_tool()에 의해 Tool객체를 반환하기에
 # @tools 붙이지 않는다.
@@ -27,14 +29,18 @@ def build_policy_tool():
     return create_retriever_tool(
         retriever,
         "policy_search",
-        "승승장구몰 환불/교환/멤버십 정책 문서를 검색한다. 정책·절차·규정 질문에 사용.")
+        "우리쇼핑몰 환불/교환/멤버십 정책 문서를 검색한다. 정책·절차·규정 질문에 사용.")
 
+# 도구 단독 테스트
+# policy_tool = build_policy_tool()
+# answer =policy_tool.invoke("환불 절차")
+# print(answer)
+# print('-' *50)
 
 import pandas as pd
 from langchain_core.tools import tool
 from common import DATA
 
-#orders = pd.read_csv(DATA / "orders.csv")
 @tool
 def get_order_status(order_id: str) -> str:
     """주문번호(order_id)로 주문 상태/상품/날짜를 조회한다. 예: 'O000902'"""
@@ -46,7 +52,7 @@ def get_order_status(order_id: str) -> str:
     return (f"주문 {order_id}: 상품='{r['product_name']}', 상태='{r['status']}', "
             f"주문일={r['order_date']}, 수량={r['quantity']}")
 
-#products = pd.read_csv(DATA / "products.csv")
+
 @tool
 def get_stock(product_name: str) -> str:
     """상품명으로 현재 재고 수량을 조회한다. 예: '무선 이어버드'"""
@@ -57,6 +63,13 @@ def get_stock(product_name: str) -> str:
     r = row.iloc[0]
     return f"'{r['product_name']}' 재고: {r['stock']}개"
 
+
+# # 단독 테스트
+# print(get_order_status.invoke({"order_id": "O000902"}))
+# print(get_stock.invoke({"product_name": "이어버드"}))
+
+# # 없는 경우도 테스트
+# print(get_order_status.invoke({"order_id": "X9999"}))   # 안전한 안내
 
 # ----------------------------------------------
 from langchain.agents import create_agent
@@ -73,7 +86,7 @@ agent = create_agent(
     llm,
     tools=tools,
     system_prompt=(
-        "너는 승승장구몰 CS 에이전트다. 정책은 policy_search로 검색하고, "
+        "너는 우리쇼핑몰 CS 에이전트다. 정책은 policy_search로 검색하고, "
         "주문 상태는 get_order_status, 재고는 get_stock으로 조회해 종합해 답하라."
     ),
 )
@@ -81,8 +94,8 @@ agent = create_agent(
 
 q = "어제 받은 이어버드 환불하고 싶은데 절차랑, 내 주문 O000902 상태 알려줘"
 out = agent.invoke({"messages": [{"role": "user", "content": q}]})
-for m in out["messages"]:
-    m.pretty_print()
+# for m in out["messages"]:
+#     m.pretty_print()
 
 print('='*50)
 print("\n[최종 답변]\n", out["messages"][-1].content)

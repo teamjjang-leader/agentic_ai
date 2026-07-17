@@ -11,13 +11,21 @@ common.py — 모든 실습 공통 파일
     from common import get_chat, get_genai_client, DATA
 """
 import os
+import logging
 import pathlib
 from dotenv import load_dotenv
+
+# pypdf(PyPDFLoader 내부 엔진)가 출력하는 경고 로그 억제.
+#   "incorrect startxref pointer(1)", "parsing for Object Streams" 등은
+#   PDF의 xref가 표준에서 조금 벗어났을 때 pypdf가 스스로 복구했다는 안내로,
+#   에러가 아니며 문서는 정상적으로 로드된다. 콘솔이 지저분해지므로 ERROR로 올린다.
+logging.getLogger("pypdf").setLevel(logging.ERROR)
 
 # 프로젝트 루트
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 DOCS = DATA / "docs"
+CHROMA_DIR = DATA / "chroma_db"   # Chroma vectorstore 저장 경로
 
 # .env 로드 (루트의 .env 를 읽음)
 load_dotenv(ROOT / ".env")

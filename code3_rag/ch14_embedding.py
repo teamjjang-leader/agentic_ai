@@ -4,18 +4,21 @@ from common import get_embeddings, DATA
 
 df = pd.read_csv(DATA / "faq.csv")
 questions = df["question"].tolist()
+#print("FAQ 질문 수:", len(questions))
 
 emb = get_embeddings('openai')
 #emb = get_embeddings('gemini')
 doc_vectors = emb.embed_documents(questions)   # FAQ 질문들 → 벡터 (배치)
+#print("첫번째 질문 벡터:", doc_vectors[0][:5])   # 첫번째 질문 벡터값 중 5개 요소만 출력
 
 user_q = "돈 언제 돌려받아요?"   # '환불'이라는 단어가 전혀 없다!
 q_vec = emb.embed_query(user_q)   # 질문 한 개는 embed_query로
+#print("질문 벡터:", q_vec[:5])   # 질문 벡터값 중 5개 요소만 출력
 
 def cosine(a, b) -> float:
-    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
-    denom = np.linalg.norm(a) * np.linalg.norm(b)
-    return float(a @ b / denom) if denom else 0.0
+  a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+  denom = np.linalg.norm(a) * np.linalg.norm(b)
+  return float(a @ b / denom) if denom else 0.0
 
 # 질문 벡터 vs 각 FAQ 벡터의 코사인 유사도를 모두 계산
 scores = [cosine(q_vec, dv) for dv in doc_vectors]
