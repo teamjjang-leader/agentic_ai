@@ -19,7 +19,7 @@ def split_topic(topic: str) -> list[str]:
     llm = get_chat(temperature=0.2)
     structured = llm.with_structured_output(SubQueries)
     prompt = (
-        f"너는 승승장구몰의 시장 조사 애널리스트다. 주제 '{topic}'를 깊이 조사하기 위해 "
+        f"너는 우리쇼핑몰의 시장 조사 애널리스트다. 주제 '{topic}'를 깊이 조사하기 위해 "
         "서로 겹치지 않는 구체적 하위 검색 질의 3~4개로 쪼개라. "
         "각 질의는 한국어 검색어 형태로 작성하라."
     )

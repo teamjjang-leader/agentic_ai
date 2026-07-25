@@ -54,14 +54,14 @@ def main():
     logger = setup_logging(cfg)          # 2) 로깅 구성
     logger.info(f"앱 시작: {cfg['app']['name']} v{cfg['app']['version']}")
 
-    # config의 값으로 LLM 생성(코드에 모델명·온도를 박지 않음 = 하드코딩 아님)
+    # config.yaml에서 읽은 값으로 LLM 생성(코드에 모델명·온도를 박지 않음 = 하드코딩 아님)
     llm = get_chat(provider=cfg["llm"]["provider"],
                    temperature=cfg["llm"]["temperature"])
-
     answer = robust_invoke(
-        llm, "승승장구몰 무료배송 기준을 한 문장으로 알려줘.",
+        llm, "우리쇼핑몰 무료배송 기준을 한 문장으로 알려줘.",
         logger, max_retries=cfg["llm"]["max_retries"],
     )
+
     print("\n[답변]", answer) # 할루시네이션이 있을 수 있습니다
     logger.info("앱 종료")
 

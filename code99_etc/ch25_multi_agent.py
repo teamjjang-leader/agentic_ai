@@ -18,7 +18,7 @@ faq = pd.read_csv(DATA / "faq.csv")             # question,answer
 # 상품 추천 도구
 @tool
 def search_products(category: str) -> str:
-    """카테고리명을 받아 승승장구몰에서 평점 높은 상품 3개를 추천한다.
+    """카테고리명을 받아 우리쇼핑몰에서 평점 높은 상품 3개를 추천한다.
 
     @tool 데코레이터: 이 docstring 이 LLM에게 '도구 설명서'로 전달된다.
     LLM은 설명을 읽고 이 도구를 언제 호출할지 스스로 판단한다.
@@ -36,7 +36,7 @@ def search_products(category: str) -> str:
 # FAQ 도구
 @tool
 def search_faq(keyword: str) -> str:
-    """키워드로 승승장구몰 FAQ에서 가장 관련 있는 답변을 찾는다."""
+    """키워드로 우리쇼핑몰 FAQ에서 가장 관련 있는 답변을 찾는다."""
     hit = faq[faq["question"].str.contains(keyword, na=False)]
     if hit.empty:                       # 질문에 없으면 답변 본문에서도 검색
         hit = faq[faq["answer"].str.contains(keyword, na=False)]
@@ -57,13 +57,13 @@ def build_agents():
     sales_agent = create_agent(     # 추천 전문 에이전트
         llm,
         tools=[search_products],                              # 추천 도구만!
-        system_prompt="너는 승승장구몰의 '상품 추천' 전문 상담원이다. "
+        system_prompt="너는 우리쇼핑몰의 '상품 추천' 전문 상담원이다. "
                "상품 추천 외 질문은 답하지 말고 '정책 담당에게 문의하라'고 안내하라.",
     )
     policy_agent = create_agent(    # 정책/FAQ 전문 에이전트
         llm,
         tools=[search_faq],                                   # 정책 도구만!
-        system_prompt="너는 승승장구몰의 '정책/FAQ 안내' 전문 상담원이다. "
+        system_prompt="너는 우리쇼핑몰의 '정책/FAQ 안내' 전문 상담원이다. "
                "환불·배송·교환·적립 등 정책만 답하고, 반드시 FAQ 근거로만 답하라.",
     )
     return llm, sales_agent, policy_agent

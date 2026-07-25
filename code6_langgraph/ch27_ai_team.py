@@ -26,7 +26,7 @@ def load_competitor_text() -> str:
         f"강점={r.strength}, 약점={r.weakness}"
         for r in df.itertuples()
     ]
-    return "승승장구몰 경쟁사 현황:\n" + "\n".join(lines)
+    return "우리쇼핑몰 경쟁사 현황:\n" + "\n".join(lines)
 
 
 #==================================
@@ -49,7 +49,7 @@ def researcher(state: TeamState) -> dict:
 def analyst(state: TeamState) -> dict:
     """정리된 사실로 강점·약점·기회를 분석한다(2단계)."""
     out = llm.invoke([
-        SystemMessage("너는 시장 분석가다. 경쟁사별 강점/약점과 승승장구몰의 기회를 분석하라."),
+        SystemMessage("너는 시장 분석가다. 경쟁사별 강점/약점과 우리쇼핑몰의 기회를 분석하라."),
         HumanMessage(f"[정리된 사실]\n{state['raw']}"),   # 앞 노드가 채운 raw 를 입력으로
     ]).content
     return {"analysis": out}            # analysis 칸 채우기
@@ -83,6 +83,7 @@ def build_team():
     g.add_edge("analyst", "writer")     # 분석가 → 작성자
     g.add_edge("writer", END)           # 작성자 → 끝
     return g.compile()                  # 실행 가능한 그래프로 컴파일
+
 
 def main():
     team = build_team()

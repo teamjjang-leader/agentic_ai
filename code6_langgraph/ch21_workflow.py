@@ -27,6 +27,12 @@ def classify_node(state: TicketState) -> dict:
     category = next((c for c in CATEGORIES if c in out), "기타")  # 목록에 없으면 '기타' 폴백
     return {"category": category}   # 채운 필드만 반환 → 상태에 자동 병합
 
+# classify_node 테스트
+# state: TicketState = {"content": "결제가 안 돼요. 계속 오류가 납니다."}
+# state.update(classify_node(state))
+# print(state)
+# {'content': '결제가 안 돼요. 계속 오류가 납니다.', 'category': '결제'} 
+
 # 노드 2 — 우선순위 (규칙)
 URGENT_WORDS = ["결제", "오류", "안 돼", "파손", "안와", "안 와"]
 HIGH_WORDS = ["환불", "교환", "튕"]
@@ -42,8 +48,14 @@ def priority_node(state: TicketState) -> dict:
         priority = "보통"
     return {"priority": priority}
 
+# priority_node 테스트 - classify_node 테스트 와 같이 실행
+# state.update(priority_node(state))
+# print(state)
+
+
+
 # 노드 3 — 배정 (규칙)
-TEAM_MAP = {
+TEAM_MAP = {        
     "결제": "결제지원팀", "환불": "정산팀", "교환": "물류팀",
     "배송": "물류팀", "회원": "회원관리팀", "기술지원": "기술지원팀",
 }
@@ -73,16 +85,16 @@ def build_workflow():
 workflow = build_workflow()
 
 
-# result = workflow.invoke({"content": "결제가 안 돼요. 계속 오류가 납니다."})
-# print(result)
+result = workflow.invoke({"content": "결제가 안 돼요. 계속 오류가 납니다."})
+print(result)
 
 # CSV 일괄 처리
-with open(DATA / "support_tickets.csv", encoding="utf-8-sig") as f:
-    tickets = list(csv.DictReader(f))
+# with open(DATA / "support_tickets.csv", encoding="utf-8-sig") as f:
+#     tickets = list(csv.DictReader(f))
 
-print(f"{'티켓':<7}{'분류':<7}{'우선순위':<7}{'담당팀':<10}내용")
-print("-" * 70)
-for t in tickets:
-    result = workflow.invoke({"content": t["content"]})   # 한 티켓 처리
-    print(f"{t['ticket_id']:<7}{result['category']:<7}"
-          f"{result['priority']:<7}{result['team']:<10}{t['content'][:20]}")
+# print(f"{'티켓':<7}{'분류':<7}{'우선순위':<7}{'담당팀':<10}내용")
+# print("-" * 70)
+# for t in tickets:
+#     result = workflow.invoke({"content": t["content"]})   # 한 티켓 처리
+#     print(f"{t['ticket_id']:<7}{result['category']:<7}"
+#           f"{result['priority']:<7}{result['team']:<10}{t['content'][:20]}")

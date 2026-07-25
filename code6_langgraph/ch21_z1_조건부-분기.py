@@ -61,6 +61,8 @@ def assign_node(state: TicketState) -> dict:
 
 
 #========================================================
+# 조건부 분기 (add_conditional_edges)
+#--------------------------------------------------------
 def route_by_priority(state: TicketState) -> str:
     """우선순위를 보고 다음 노드 이름을 반환하는 라우터 함수."""
     return "escalate" if state["priority"] == "긴급" else "assign"
@@ -116,6 +118,6 @@ with open(DATA / "support_tickets.csv", encoding="utf-8-sig") as f:
 
 for t in tickets:
     result = workflow.invoke({"content": t["content"]})
-    #print( result )
+    print( result )
     print(f"{t['ticket_id']} {result['priority']} {result['route']} {result['team']} {result['action']}")
     

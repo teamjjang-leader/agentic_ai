@@ -1,4 +1,4 @@
-# 우리쇼핑몰 CS Agent 설정 파일 (29강)
+# 우리쇼핑몰 CS Agent 설정 파일
 app:
   name: "승승장구 CS Agent"
   version: "1.0.0"

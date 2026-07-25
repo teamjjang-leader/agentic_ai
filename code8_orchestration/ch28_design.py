@@ -14,7 +14,7 @@ from dataclasses import dataclass
 @dataclass
 class AgentSpec:
     """통합 CS 에이전트의 설계 명세(요약). dataclass 로 설정값을 한눈에 본다."""
-    name: str = "승승장구몰 통합 CS 에이전트"
+    name: str = "우리쇼핑몰 통합 CS 에이전트"
     tools: tuple = ("get_order_status", "get_stock", "search_faq", "policy_search")
     use_rag: bool = True          # 정책/멤버십 PDF 검색에 RAG 사용
     use_memory: bool = True       # 단기 기억(thread 별 대화 세션)
@@ -22,29 +22,29 @@ class AgentSpec:
 
 def get_order_status(order_id: str) -> str:
     """[R2] 주문번호로 주문 상태를 반환. (30강: orders.csv 조회)"""
-    raise NotImplementedError("30강에서 구현")  # TODO
+    raise NotImplementedError("구현 예정")  # TODO
 
 
 def get_stock(product_name: str) -> str:
     """[R3] 상품명으로 재고 수량을 반환. (30강: inventory.csv 조회)"""
-    raise NotImplementedError("30강에서 구현")  # TODO
+    raise NotImplementedError("구현 예정")  # TODO
 
 
 def search_faq(keyword: str) -> str:
     """[R4] 키워드로 FAQ 답변을 반환. (30강: faq.csv 조회)"""
-    raise NotImplementedError("30강에서 구현")  # TODO
+    raise NotImplementedError("구현 예정")  # TODO
 
 
 def policy_search(query: str) -> str:
     """[R1] 정책/멤버십 문서를 RAG로 검색. (30강: FAISS retriever)"""
-    raise NotImplementedError("30강에서 구현")  # TODO
+    raise NotImplementedError("구현 예정")  # TODO
 
 
 def build_agent():
     """설정+도구+RAG+메모리를 결합해 create_agent를 만든다. (30강)"""
     # TODO(30강): config 로드 → llm → tools=[...] → checkpointer=InMemorySaver()
     #   [설계 의도] InMemorySaver(단기 메모리) + thread_id 로 대화 세션을 구분한다.
-    raise NotImplementedError("30강에서 구현")
+    raise NotImplementedError("구현 예정")
 
 
 def answer(message: str, thread_id: str = "demo") -> str:
@@ -54,7 +54,7 @@ def answer(message: str, thread_id: str = "demo") -> str:
     같은 thread_id = 같은 대화로 묶여 '아까 그 정책' 같은 맥락이 이어진다.
     """
     # TODO(30강): agent.invoke({"messages":[...]}, {"configurable":{"thread_id":...}})
-    raise NotImplementedError("30강에서 구현")
+    raise NotImplementedError("구현 예정")
 
 def print_design():
     spec = AgentSpec()
@@ -71,7 +71,7 @@ def print_design():
     print("  사용자 → answer(message, thread_id) → create_agent")
     print("         → [도구/RAG 선택 실행] → [InMemorySaver 기록] → 답변")
     print(f"\n데이터 소스: {DATA}")
-    print("운영 계약 : POST /chat {thread_id, message} (FastAPI, 29강)")
+    print("운영 계약 : POST /chat {thread_id, message} (FastAPI)")
 
 
 if __name__ == "__main__":

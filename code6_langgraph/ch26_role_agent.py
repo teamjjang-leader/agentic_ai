@@ -10,7 +10,7 @@ from langchain_core.messages import SystemMessage, HumanMessage
 
 # [왜 Planner/Worker 분리] 한 LLM에게 '계획도 세우고 실행도 하라'고 하면 둘 다 어설퍼진다.
 #   Planner(계획 세우는 역할)가 작업을 잘게 쪼개고, Worker(실행 역할)가 한 작업씩
-#   집중 수행하면 각자 잘하는 일에만 몰두해 품질이 올라간다. (25강 역할 분리의 연장선)
+#   집중 수행하면 각자 잘하는 일에만 몰두해 품질이 올라간다.
 
 
 def load_brief_text(campaign_id: str = "CMP02") -> str:

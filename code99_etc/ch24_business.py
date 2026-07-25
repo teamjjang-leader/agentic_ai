@@ -56,7 +56,7 @@ def write_report(facts: dict) -> str:
     llm = get_chat(temperature=0.3)   # 서술의 자연스러움 위해 약간 높임
     cat_lines = "\n".join(f"- {k}: {v:,}원" for k, v in facts["by_category"].items())
     prompt = (
-        "너는 승승장구몰의 경영기획 담당자다. 아래 '확정 수치'만 근거로 "
+        "너는 우리쇼핑몰의 경영기획 담당자다. 아래 '확정 수치'만 근거로 "
         "경영진 보고용 한국어 월간 매출 요약 리포트를 마크다운으로 작성하라. "
         "숫자를 새로 지어내지 말고 주어진 수치만 사용하라. "
         "섹션: '## 총평 / ## 카테고리 분석 / ## 다음 달 제언'.\n\n"

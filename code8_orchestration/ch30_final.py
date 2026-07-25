@@ -1,12 +1,37 @@
 # -*- coding: utf-8 -*-
 # 실행: python code/ch30_final.py
+import logging
 import sys, pathlib
+
+import yaml
 sys.path.append(str(pathlib.Path(__file__).resolve().parent))  # code/ 를 import 경로에
-from common import get_chat, get_embeddings, DATA, DOCS
-from ch29_deploy import load_config, setup_logging              # 29강 자산(설정·로깅) 재사용
+from common import ROOT, get_chat, get_embeddings, DATA, DOCS
+              # 29강 자산(설정·로깅) 재사용
 
 import pandas as pd
 from langchain_core.tools import tool
+
+def load_config() -> dict:
+    """data/config.yaml 을 읽어 dict로 반환한다(하드코딩 금지)."""
+    with open(DATA / "config.yaml", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+    
+ 
+def setup_logging(cfg: dict) -> logging.Logger:
+    """config의 logging 설정으로 로거를 구성한다(콘솔+파일 동시 출력)."""
+    level = getattr(logging, cfg["logging"]["level"].upper(), logging.INFO)
+    log_path = ROOT / cfg["logging"]["file"]
+    log_path.parent.mkdir(parents=True, exist_ok=True)   # logs/ 자동 생성
+
+    logger = logging.getLogger("cs_agent")
+    logger.setLevel(level)
+    logger.handlers.clear()                              # 재호출 시 핸들러 중복 방지
+    fmt = logging.Formatter("%(asctime)s [%(levelname)s] %(message)s")
+
+    sh = logging.StreamHandler();  sh.setFormatter(fmt)              # 콘솔
+    fh = logging.FileHandler(log_path, encoding="utf-8"); fh.setFormatter(fmt)  # 파일
+    logger.addHandler(sh); logger.addHandler(fh)
+    return logger
 
 cfg = load_config()          # 29강 설정 로드(모델·온도·RAG 파라미터)
 logger = setup_logging(cfg)  # 29강 구조적 로깅
@@ -81,7 +106,7 @@ def build_policy_tool():
     logger.info(f"정책 문서 인덱싱 완료(청크 {len(chunks)}개)")
     return create_retriever_tool(                        # 검색기를 '도구'로 래핑
         retriever, "policy_search",
-        "환불/교환/멤버십 등 승승장구몰 사내 정책 문서를 검색한다.")  # ← LLM이 읽는 도구 설명
+        "환불/교환/멤버십 등 우리쇼핑몰 사내 정책 문서를 검색한다.")  # ← LLM이 읽는 도구 설명
 
 
 
@@ -92,7 +117,7 @@ def build_policy_tool():
 # 시스템 프롬프트 — 에이전트의 역할 규칙
 
 SYSTEM_PROMPT = (
-    "너는 승승장구몰의 통합 CS 상담원이다. 친절한 한국어로 답하라.\n"
+    "너는 우리쇼핑몰의 통합 CS 상담원이다. 친절한 한국어로 답하라.\n"
     "- 주문 상태는 get_order_status, 재고는 get_stock, 자주 묻는 질문은 search_faq,\n"
     "  환불/교환/멤버십 정책은 policy_search 도구를 사용하라.\n"
     "- 정책 질문은 반드시 policy_search 결과(문서 근거)로만 답하고, 모르면 모른다고 하라.\n"
